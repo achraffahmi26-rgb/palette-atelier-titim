@@ -296,6 +296,136 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;scroll-behavior:auto!important}
   }
+
+  /* ===== phone-first declutter: one thing at a time, big touch targets ===== */
+  #toolsBtn{display:none}
+  .moreTools{margin-top:20px;border-top:1px solid var(--line);padding-top:6px}
+  .moreTools summary{
+    list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;gap:10px;
+    font-weight:700;font-size:15.5px;padding:6px 2px;
+  }
+  .moreTools summary::-webkit-details-marker{display:none}
+  .moreTools summary::after{content:"";width:10px;height:10px;flex:none;margin-inline-start:auto;
+    border-inline-end:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);
+    transform:rotate(45deg);transition:transform .2s}
+  .moreTools[open] summary::after{transform:rotate(225deg)}
+  .moreTools .pasteRow{margin-top:6px}
+
+  @media (max-width:860px){
+    .wrap{padding:0 16px}
+    /* sticky preview: compact, always above the colours, covers nothing */
+    #previewWrap{background:rgba(12,12,15,.94)}
+    .topbar{flex-wrap:wrap;gap:6px;padding:10px 0 8px;min-height:52px}
+    .brand h1{font-size:16px}
+    #toolsBtn{
+      display:inline-flex;align-items:center;gap:7px;margin-inline-start:auto;
+      min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);
+      background:var(--panel2);font-weight:700;font-size:14.5px;
+    }
+    #toolsBtn svg{width:17px;height:17px}
+    .topActions{display:none;order:3;flex-basis:100%;gap:8px;padding:6px 0 4px}
+    #previewWrap.toolsOpen .topActions{display:flex}
+    .topActions .btn{flex:1;justify-content:center;min-height:50px;padding:10px 6px;font-size:13.5px}
+    .topActions .btn span{display:inline}
+    #stage{height:clamp(216px,33dvh,308px);padding:10px;border-radius:20px}
+    .stageZoom{width:44px;height:44px;inset-inline-end:10px;bottom:10px}
+    .caption{gap:8px;padding:8px 0 10px}
+    .caption .iconBtn{width:46px;height:46px}
+    .caption .meta b{font-size:15.5px}
+    .caption .meta span{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+    /* content: generous rhythm, one section per screenful */
+    main{padding:24px 0 32px}
+    .paletteGrid{gap:24px}
+    .card{padding:22px 18px;border-radius:26px}
+    .cardHead{margin-bottom:18px}
+    .cardHead h2{font-size:20px}
+    .cardHead p{font-size:14px;line-height:1.65;margin-top:4px}
+    .stepper .iconBtn{width:46px;height:46px}
+    .stepper output{font-size:18px}
+
+    /* capsules: no overlap, full width, easy to tap */
+    #capsules{padding:0;display:flex;flex-direction:column;gap:12px}
+    .capsule{height:70px;margin:0!important;padding:0 16px;gap:8px}
+    .capsule .hex{font-size:21px}
+    .capBtn{width:46px;height:46px}
+    .capBtn svg{width:19px;height:19px}
+
+    .presetsLabel{font-size:14.5px;margin:26px 0 12px}
+    .harmonyModes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0}
+    .harmonyModes .btn{justify-content:center;min-height:54px;font-size:15.5px;border-radius:16px}
+    .pasteRow{gap:10px}
+    .pasteRow input{min-height:54px;font-size:15px;border-radius:14px;padding:10px 14px}
+    .pasteRow .btn{min-height:54px;padding:10px 22px;border-radius:14px}
+    #presets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .preset{min-height:62px;padding:12px 14px;border-radius:16px;justify-content:center;align-items:center}
+    .preset .pname{font-size:13px}
+
+    /* editor */
+    .editorFlex{gap:22px}
+    #wheel{width:min(248px,72vw);height:min(248px,72vw)}
+    .wheelBox{width:100%}
+    .wheelBox label{font-size:14px;margin-top:14px}
+    input[type=range]{min-height:44px}
+    .editorCtl{gap:18px}
+    .field label{font-size:14px;margin-bottom:8px}
+    .hexRow{gap:10px}
+    .hexRow .swatch{width:56px;min-height:56px;border-radius:14px}
+    .hexRow input{min-height:56px;font-size:18px;border-radius:14px}
+    .hexRow .btn{min-height:56px;padding:10px 20px;border-radius:14px}
+    .rgbRow{gap:10px}
+    .rgbRow .field input{min-height:54px;font-size:16px;border-radius:14px}
+    .editorActions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .editorActions .btn{justify-content:center;min-height:54px;font-size:15px;border-radius:16px;padding:10px 6px}
+    .sessionNote{font-size:13px;line-height:1.6}
+
+    .savedCard{margin-top:24px}
+    #savedList{gap:12px}
+    .savedItem{padding:8px;border-radius:16px}
+    .savedItem .apply{min-height:44px;padding:6px}
+    .savedItem i{width:24px;height:24px}
+    .savedItem .del{width:44px;height:44px}
+    .emptyNote{font-size:15px;line-height:1.7}
+
+    /* library: one big comfortable card at a time */
+    .gallery{margin-top:40px}
+    .galleryHead{gap:10px}
+    .galleryHead h2{font-size:24px}
+    .searchBox input{min-height:54px;font-size:16px;padding-inline-start:42px}
+    .chips{gap:10px;margin:20px 0 24px}
+    .chip{min-height:50px;padding:11px 20px;font-size:15px}
+    #grid{grid-template-columns:minmax(0,1fr);gap:22px}
+    .thumb{border-radius:24px}
+    .thumb .art{height:330px;padding:16px}
+    .thumb .tmeta{padding:16px 18px 18px;gap:10px}
+    .thumb .tmeta b{font-size:17px}
+    .thumb .tmeta span:not(.zoomHint){display:inline;font-size:13px}
+    .thumb .zoomHint{width:42px;height:42px}
+    footer{flex-direction:column;gap:10px;font-size:14px;line-height:1.7;margin-top:44px}
+
+    /* thin bottom bar: palette dots + shuffle only */
+    body{padding-bottom:calc(82px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+    #bottomBar{inset-inline:16px;gap:10px;padding:7px 8px 7px 14px;
+      bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+    #bottomDots button{width:32px;height:32px;margin-inline-start:-7px}
+    #bottomShuffle{min-height:46px;padding:10px 24px;font-size:16px}
+    #toast{bottom:calc(92px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+
+    /* modal breathes on phones too */
+    .modalBar{flex-wrap:wrap;padding:12px 14px;gap:8px}
+    .modalBar .meta{order:-1;flex-basis:100%}
+    .modalBar .iconBtn{width:46px;height:46px}
+    .modalBar .btn{min-height:46px;margin-inline-start:auto}
+    .modalStage{padding:4px 12px 16px}
+    .modalStrip{gap:10px;padding:0 14px calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+    .modalStrip button{min-height:48px;padding:11px 18px;font-size:15px}
+  }
+  @media (max-width:400px){
+    .topActions .btn{font-size:12.5px}
+    .thumb .art{height:288px}
+    .editorActions{grid-template-columns:1fr 1fr}
+    #bottomDots button{width:29px;height:29px}
+  }
 </style>
 </head>
 <body>
@@ -307,7 +437,7 @@
         <span class="brandDots" id="brandDots" aria-hidden="true"></span>
         <h1>Palette Atelier Titim<small>جرّب الألوان وشوفهم في تصميم حقيقي</small></h1>
       </div>
-      <div class="topActions">
+      <div class="topActions" id="topActions">
         <button class="btn" id="savePaletteBtn" type="button" aria-label="احفظ اللوحة">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
           <span>احفظ اللوحة</span>
@@ -321,6 +451,10 @@
           <span>نزّل اللوحة</span>
         </button>
       </div>
+      <button id="toolsBtn" type="button" aria-expanded="false" aria-controls="topActions">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg>
+        أدوات
+      </button>
     </div>
 
     <div id="stage" aria-label="معاينة التصميم بالألوان المختارة">
@@ -382,6 +516,8 @@
         </button>
       </div>
 
+      <details class="moreTools" id="moreTools" open>
+        <summary>أدوات إضافية ولوحات واجدة</summary>
       <div class="pasteRow">
         <input id="pasteInput" type="text" placeholder="#0B3048 #E4572E #F2C14E …" aria-label="لصق أكواد ألوان">
         <button class="btn" id="pasteBtn" type="button">طبّق</button>
@@ -389,6 +525,7 @@
 
       <p class="presetsLabel">لوحات واجدة للتجربة</p>
       <div id="presets"></div>
+      </details>
     </section>
 
     <section class="card" aria-label="تبديل اللون المختار">
@@ -2625,6 +2762,11 @@ $('downloadPaletteBtn').addEventListener('click',()=>{
 });
 
 /* ================= init ================= */
+$('toolsBtn').addEventListener('click',()=>{
+  const open=$('previewWrap').classList.toggle('toolsOpen');
+  $('toolsBtn').setAttribute('aria-expanded',open?'true':'false');});
+if(window.matchMedia('(max-width:860px)').matches)
+  $('moreTools').removeAttribute('open');
 loadSaved();
 renderChips();
 renderPresets();
