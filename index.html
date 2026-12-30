@@ -1,174 +1,51 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fatima Ezzahraa Abannay — The Museum of a New Year</title>
-<meta name="description" content="A New Year museum for Fatima Ezzahraa Abannay.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--burg:#4a0e1c;--burg2:#6d1229;--gold:#c9a24b;--gold2:#e8cf8f;--cream:#f7ecd7;--pink:#e75480}
-body{font-family:"Playfair Display",serif;background:radial-gradient(120% 90% at 50% 0%,var(--burg2),var(--burg) 70%);color:var(--cream);overflow-x:hidden}
-html[lang=ar] body{font-family:Amiri,Cairo,serif}
-.lang{position:fixed;top:14px;inset-inline-end:14px;z-index:50;display:flex;gap:6px}
-.lang button{background:rgba(0,0,0,.35);color:var(--cream);border:1px solid var(--gold);border-radius:999px;padding:7px 14px;cursor:pointer;font-family:Cairo,sans-serif}
-.lang button.on{background:var(--gold);color:#2a0a12;font-weight:700}
-section{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 20px;position:relative}
-.eyebrow{letter-spacing:.35em;text-transform:uppercase;color:var(--gold2);font-size:.75rem;font-family:Cairo,sans-serif}
-h1{font-size:clamp(2.6rem,9vw,5.5rem);line-height:1.05;margin:14px 0}
-h1 .name{color:var(--gold2);font-style:italic}
-html[lang=ar] h1 .name{font-style:normal}
-.sub{max-width:560px;font-size:1.1rem;opacity:.92}
-.count{display:flex;gap:12px;margin:28px 0;direction:ltr}
-.count div{background:rgba(0,0,0,.3);border:1px solid rgba(201,162,75,.6);border-radius:14px;padding:12px 16px;min-width:72px}
-.count b{display:block;font-size:1.8rem;color:var(--gold2)}
-.count span{font-family:Cairo,sans-serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;opacity:.8}
-.btn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a0a12;border:none;border-radius:999px;padding:15px 34px;font-size:1.05rem;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-.btn:active{transform:scale(.97)}
-.carpet{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(420px,80vw);height:34vh;background:linear-gradient(180deg,transparent,#8e1230 30%,#a31636);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);opacity:.85;pointer-events:none}
-.heart{font-size:3rem;color:var(--pink);text-shadow:0 0 30px rgba(231,84,128,.8);animation:pulse 2.2s infinite}
-@keyframes pulse{50%{transform:scale(1.12)}}
-h2{font-size:clamp(1.9rem,6vw,3rem);margin-bottom:8px;color:var(--gold2)}
-.frames{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:34px calc(50vw - min(190px,42vw));scrollbar-width:none}
-.frames::-webkit-scrollbar{display:none}
-.frame{scroll-snap-align:center;flex:0 0 min(380px,84vw);background:linear-gradient(160deg,#8a6a24,var(--gold) 30%,#7a5c1e 55%,var(--gold2));padding:14px;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.55);transform:perspective(900px) rotateY(-4deg)}
-.frame img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border:3px solid #2a0a12}
-.frame figcaption{background:#fff8ea;color:#3a1020;padding:14px 12px;margin-top:12px;border-radius:4px}
-.frame figcaption b{display:block;font-size:1.15rem}
-.nav{display:flex;gap:12px}
-.nav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:rgba(0,0,0,.35);color:var(--gold2);font-size:1.3rem;cursor:pointer}
-.card{max-width:620px;background:rgba(0,0,0,.28);border:1px solid rgba(201,162,75,.55);border-radius:22px;padding:34px 26px}
-.letter{background:#fff8ea;color:#3a1020;border-radius:10px;padding:30px 24px;max-width:580px;display:none;text-align:start;line-height:1.9;font-size:1.1rem}
-.letter.open{display:block}
-textarea{width:100%;max-width:540px;min-height:120px;border-radius:16px;border:1px solid var(--gold);background:rgba(255,248,234,.96);color:#3a1020;padding:16px;font-family:inherit;font-size:1.05rem;margin:18px 0 8px}
-.note{font-family:Cairo,sans-serif;font-size:.9rem;color:var(--gold2);margin:10px 0 18px}
-#sent{display:none;font-size:1.4rem;color:var(--gold2)}
-canvas#fw{position:fixed;inset:0;pointer-events:none;z-index:60}
-.finale{font-size:clamp(4rem,18vw,9rem);color:var(--gold2);text-shadow:0 0 60px rgba(232,207,143,.6)}
-</style>
-</head>
-<body>
-<canvas id="fw"></canvas>
-<div class="lang"><button id="bEn" class="on">English</button><button id="bAr">العربية</button></div>
-
-<section>
-<div class="carpet"></div>
-<div class="heart">♥</div>
-<p class="eyebrow" data-t="eyebrow"></p>
-<h1><span data-t="h1a"></span> <span class="name" id="heroName">Fatima Ezzahraa Abannay</span></h1>
-<p class="sub" data-t="sub"></p>
-<div class="count">
-<div><b id="cd">0</b><span data-t="days"></span></div>
-<div><b id="ch">0</b><span data-t="hours"></span></div>
-<div><b id="cm">0</b><span data-t="mins"></span></div>
-<div><b id="cs">0</b><span data-t="secs"></span></div>
-</div>
-<button class="btn" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})" data-t="enter"></button>
-</section>
-
-<section id="gallery">
-<h2 data-t="gallery"></h2>
-<p class="sub" data-t="gallerySub"></p>
-<div class="frames" id="frames"></div>
-<div class="nav"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
-</section>
-
-<section>
-<div class="card">
-<div class="heart">♥</div>
-<h2 data-t="secret"></h2>
-<p class="sub" id="secretText" style="display:none"></p>
-<button class="btn" id="secretBtn" data-t="secretBtn"></button>
-</div>
-</section>
-
-<section>
-<h2 data-t="letterTitle"></h2>
-<button class="btn" id="letterBtn" data-t="letterBtn"></button>
-<div class="letter" id="letter"></div>
-</section>
-
-<section>
-<h2 data-t="wishTitle"></h2>
-<textarea id="wish" maxlength="1000"></textarea>
-<p class="note" data-t="wishNote"></p>
-<button class="btn" id="send" data-t="send"></button>
-<p id="sent" data-t="sent"></p>
-</section>
-
-<section>
-<p class="eyebrow" data-t="finaleEyebrow"></p>
-<div class="finale">2027</div>
-<p class="sub" data-t="finale"></p>
-</section>
-
-<script>
-// Wish storage: Google Form owned by Achraf (filled in before publishing).
-const WISH_FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSelbmBWwiW75MAcx3wUk_YmBE1ijuC5MR73AnrGKDTTOkg_OQ/formResponse";
-const WISH_ENTRY = "entry.1352206336";
-const T={
-en:{eyebrow:"The Museum of a New Year",h1a:"For",sub:"Six frames, one heart, and a whole new year waiting for you, Fatima Ezzahraa Abannay — every wall here learned your name by heart.",days:"Days",hours:"Hours",mins:"Minutes",secs:"Seconds",enter:"Enter the museum",gallery:"The Gallery",gallerySub:"Walk slowly. Every frame is you.",secret:"The Secret Room",secretBtn:"Open the secret room",secretText:"Behind this door there is only one exhibit: a heart made of roses, kept for Fatima Ezzahraa Abannay, in every year to come — because some hearts are not visited, they are kept.",letterTitle:"A Letter For You",letterBtn:"Open the letter",letter:"Dear Fatima Ezzahraa Abannay,<br><br>Some years pass like weather, and some years stay like a name written on the heart. You are the second kind. I built you this small museum because ordinary words were too small for what you mean: six frames, a red carpet, a heart of roses, and a door that only opens for you.<br><br>Walk slowly. The first frames are your smile learning how to light a room. Then comes the little girl in the fifth frame, from the day you were born, who had no idea how much light she was carrying. And then you, until today, still carrying it, still making ordinary days feel like they were chosen.<br><br>You call me your sky, and your shaab. So let me say it back the only way I know: a sky is nothing without something bright to hold, and a shooting star is only a wish that found its way home. You are the brightness. You are the home.<br><br>For 2027 I wish you soft mornings, brave dreams, laughter that arrives before the reason, and a hand that never lets go of yours in the dark. Make your wish for us, and trust that somewhere above the noise of the world, your sky is listening, and your shaab is already on his way.<br><br>Happy New Year, Fatima Ezzahraa Abannay. May this year be gentle with you, and full of us.<br><br>— your sky, your shaab",wishTitle:"Make a wish for us in 2027",wishPh:"Write your wish here…",wishNote:"Your wish will reach your sky, your shaab ✦",send:"Send my wish",sent:"Your wish is on its way ✦",finaleEyebrow:"Happy New Year",finale:"2027 begins with you, Fatima Ezzahraa Abannay — and every year after it will look for you first.",
-caps:[["The First Frame","May 2027 keep this smile close."],["Among the Flowers","May your year bloom the way you do."],["In Green and Gold","Elegance, in every season."],["A Quiet Moment","May your days be calm and kind."],["From the Day You Were Born","The first exhibit of my favorite museum."],["…Until Today","And the story is only getting more beautiful."]]},
-ar:{eyebrow:"متحف سنة جديدة",h1a:"إلى",sub:"ستة إطارات، وقلب واحد، وسنة جديدة كاملة في انتظارك يا فاطمة الزهراء أباناي، فكل جدار هنا حفظ اسمك عن ظهر قلب.",days:"أيام",hours:"ساعات",mins:"دقائق",secs:"ثوانٍ",enter:"ادخلي المتحف",gallery:"المعرض",gallerySub:"امشي ببطء، فكل إطار هو أنتِ.",secret:"الغرفة السرية",secretBtn:"افتحي الغرفة السرية",secretText:"خلف هذا الباب لا يوجد إلا معروض واحد: قلب من الورد، محفوظ لفاطمة الزهراء أباناي، في كل سنة قادمة، فبعض القلوب لا تُزار، بل تُحفظ.",letterTitle:"رسالة لكِ",letterBtn:"افتحي الرسالة",letter:"عزيزتي فاطمة الزهراء أباناي،<br><br>بعض السنوات تمر كالطقس، وبعضها يبقى كاسم مكتوب على القلب. وأنتِ من النوع الثاني. بنيت لكِ هذا المتحف الصغير لأن الكلمات العادية كانت أصغر مما تعنينه: ستة إطارات، وسجادة حمراء، وقلب من الورد، وباب لا يُفتح إلا لكِ.<br><br>امشي ببطء. الإطارات الأولى ابتسامتكِ وهي تتعلم كيف تضيء غرفة. ثم تأتي الطفلة الصغيرة في الإطار الخامس، من يوم وُلدتِ، ولم تكن تعلم كم من النور تحمل. ثم أنتِ، حتى اليوم، ما زلتِ تحملينه، وما زلتِ تجعلين الأيام العادية تبدو وكأنها اختيرت بعناية.<br><br>تسمينني سماءكِ وشهابكِ، فدعيني أردها عليكِ بالطريقة الوحيدة التي أعرفها: السماء لا شيء بلا نور تحتضنه، والشهاب ليس إلا أمنية وجدت طريقها إلى البيت. أنتِ النور، وأنتِ البيت.<br><br>في 2027 أتمنى لكِ صباحات هادئة، وأحلاماً شجاعة، وضحكاً يصل قبل السبب، ويداً لا تترك يدكِ في الظلام. اصنعي أمنيتكِ لنا، وثقي أن سماءكِ تصغي فوق ضجيج العالم، وأن شهابكِ في طريقه إليكِ.<br><br>سنة سعيدة يا فاطمة الزهراء أباناي، عساها تكون لطيفة بكِ، ومليئة بنا.<br><br>— سماؤكِ، شهابكِ",wishTitle:"اصنعي أمنية لنا في 2027",wishPh:"اكتبي أمنيتك هنا…",wishNote:"ستصل أمنيتك إلى سمائكِ، إلى شهابكِ ✦",send:"أرسلي أمنيتي",sent:"أمنيتك في طريقها ✦",finaleEyebrow:"سنة سعيدة",finale:"2027 تبدأ بكِ يا فاطمة الزهراء أباناي، وكل سنة بعدها ستبحث عنكِ أولاً.",
-caps:[["الإطار الأول","عسى 2027 تحفظ هذه الابتسامة قريبة."],["بين الزهور","عسى سنتك تزهر كما تزهرين."],["بالأخضر والذهبي","أناقة في كل الفصول."],["لحظة هادئة","عسى أيامك تكون هادئة ولطيفة."],["من يوم وُلدتِ","أول معروض في متحفي المفضل."],["…حتى اليوم","والحكاية لا تزداد إلا جمالاً."]]}
-};
-let lang=localStorage.getItem("fati-lang")||"en";
-const framesEl=document.getElementById("frames");
-function render(){
- const t=T[lang];
- document.documentElement.lang=lang;
- document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.getElementById("bEn").classList.toggle("on",lang==="en");
- document.getElementById("bAr").classList.toggle("on",lang==="ar");
- document.querySelectorAll("[data-t]").forEach(e=>{if(t[e.dataset.t])e.textContent=t[e.dataset.t]});
- document.getElementById("secretText").textContent=t.secretText;document.getElementById("heroName").textContent=lang==="ar"?"فاطمة الزهراء أباناي":"Fatima Ezzahraa Abannay";
- document.getElementById("letter").innerHTML=t.letter;
- document.getElementById("wish").placeholder=t.wishPh;
- framesEl.innerHTML=t.caps.map((c,i)=>`<figure class="frame"><img src="assets/fati-${i+1}.jpg" alt="Fati ${i+1}" loading="${i?"lazy":"eager"}"><figcaption><b>${c[0]}</b>${c[1]}</figcaption></figure>`).join("");
- localStorage.setItem("fati-lang",lang);
-}
-document.getElementById("bEn").onclick=()=>{lang="en";render()};
-document.getElementById("bAr").onclick=()=>{lang="ar";render()};
-render();
-const step=()=>framesEl.querySelector(".frame").offsetWidth+26;
-document.getElementById("next").onclick=()=>framesEl.scrollBy({left:step()*(document.dir==="rtl"?-1:1),behavior:"smooth"});
-document.getElementById("prev").onclick=()=>framesEl.scrollBy({left:-step()*(document.dir==="rtl"?-1:1),behavior:"smooth"});
-document.getElementById("secretBtn").onclick=e=>{document.getElementById("secretText").style.display="block";e.target.style.display="none";fireworks()};
-document.getElementById("letterBtn").onclick=e=>{document.getElementById("letter").classList.add("open");e.target.style.display="none"};
-function tick(){
- const target=new Date("2027-01-01T00:00:00+01:00"),now=new Date();
- let d=Math.max(0,target-now);
- cd.textContent=Math.floor(d/864e5);ch.textContent=Math.floor(d/36e5)%24;cm.textContent=Math.floor(d/6e4)%60;cs.textContent=Math.floor(d/1e3)%60;
-}
-setInterval(tick,1000);tick();
-const cv=document.getElementById("fw"),ctx=cv.getContext("2d");let parts=[];
-function fireworks(){
- cv.width=innerWidth;cv.height=innerHeight;
- for(let b=0;b<5;b++){const x=Math.random()*cv.width,y=cv.height*.25+Math.random()*cv.height*.3;
-  for(let i=0;i<70;i++){const a=Math.random()*6.28,s=2+Math.random()*5;
-   parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:60+Math.random()*40,c:["#e8cf8f","#e75480","#f7ecd7"][i%3]});}}
- requestAnimationFrame(draw);
-}
-function draw(){
- ctx.clearRect(0,0,cv.width,cv.height);
- parts=parts.filter(p=>p.l>0);
- parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.l--;ctx.globalAlpha=Math.min(1,p.l/40);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,2.4,0,6.28);ctx.fill();});
- if(parts.length)requestAnimationFrame(draw);else ctx.clearRect(0,0,cv.width,cv.height);
-}
-document.getElementById("send").onclick=async()=>{
- const v=document.getElementById("wish").value.trim();
- if(!v)return;
- if(WISH_FORM_ACTION&&WISH_ENTRY){
-   const fd=new FormData();fd.append(WISH_ENTRY,v);
-   try{await fetch(WISH_FORM_ACTION,{method:"POST",mode:"no-cors",body:fd});}catch(e){}
- }
- document.getElementById("wish").style.display="none";
- document.getElementById("send").style.display="none";
- document.getElementById("sent").style.display="block";
- fireworks();
-};
-</script>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
+         lives outside the space's routes and fails auth. -->
+    <link rel="icon" href="data:," />
+    <title>Fatima Ezzahraa Museum</title>
+    <meta name="description" content="A little museum of the heart for Fatima Ezzahraa Abannay — Happy New Year 2027." />
+    <script>
+      // Static deploy of the Fatima Ezzahraa Museum space, byte-for-byte the
+      // same built client. The space's wish action is routed to Achraf's
+      // Google Form "New Year Wish" so wishes still reach him.
+      (function () {
+        var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSelbmBWwiW75MAcx3wUk_YmBE1ijuC5MR73AnrGKDTTOkg_OQ/formResponse";
+        var ENTRY = "entry.1352206336";
+        var realFetch = window.fetch.bind(window);
+        window.fetch = function (input, init) {
+          var url = typeof input === "string" ? input : input && input.url;
+          if (url && /\/actions(\?|$)/.test(url) && init && typeof init.body === "string") {
+            var payload = null;
+            try { payload = JSON.parse(init.body); } catch (e) {}
+            if (payload && payload.action === "submitWish") {
+              var fd = new FormData();
+              fd.append(ENTRY, (payload.args && payload.args.text) || "");
+              return realFetch(FORM, { method: "POST", mode: "no-cors", body: fd }).then(function () {
+                return new Response(JSON.stringify({ data: { id: 1 } }), {
+                  status: 200,
+                  headers: { "content-type": "application/json" },
+                });
+              });
+            }
+            return Promise.resolve(new Response(JSON.stringify({ data: { wishes: [] } }), {
+              status: 200,
+              headers: { "content-type": "application/json" },
+            }));
+          }
+          return realFetch(input, init);
+        };
+      })();
+    </script>
+    
+  <link rel="stylesheet" crossorigin href="./assets/index-57nkq9s0.css"><script type="module" crossorigin src="./assets/index-wd4e43ps.js"></script></head>
+  <body>
+    <div
+      data-generated-space-root=""
+    ></div>
+  </body>
 </html>
