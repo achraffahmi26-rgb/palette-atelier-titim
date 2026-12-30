@@ -1,3 +1,3 @@
-# New Year Fatima Ezzahraa Abannay Museum
+# Palette Atelier Titim
 
-Interactive New Year museum gift for Fatima Ezzahraa Abannay, replacing Palette Atelier at this link at Achraf's request (revert point: 82e0ca7; Palette README update: 86357b5).
+Color palette tester: pick 1-8 colors by code or RGB wheel and preview them across 100 designs.
